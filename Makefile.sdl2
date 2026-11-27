@@ -1,0 +1,21 @@
+# 植物大战僵尸（C + SDL2）构建脚本
+# 用法： make        （Linux / macOS，需已安装 SDL2, SDL2_image, SDL2_ttf）
+#        make win    （MinGW，需已通过 MSYS2 安装对应库）
+
+CC      = gcc
+CFLAGS  = $(shell sdl2-config --cflags) -O2 -Wall
+LIBS    = $(shell sdl2-config --libs) -lSDL2_image -lSDL2_ttf
+
+pvz: main.c
+	$(CC) main.c -o pvz $(CFLAGS) $(LIBS)
+
+win: main.c
+	$(CC) main.c -o pvz.exe -O2 -Wall -lSDL2 -lSDL2_image -lSDL2_ttf
+
+clean:
+	rm -f pvz pvz.exe
+
+run: pvz
+	./pvz
+
+.PHONY: win clean run
